@@ -15,8 +15,8 @@ const SupabaseContext = createContext<SupabaseContextType>({
 });
 
 export const SupabaseProvider = ({ children }: { children: React.ReactNode }) => {
-  const supabase = getSupabaseBrowserClient();
   const isConfigured = isSupabaseConfigured();
+  const supabase = isConfigured ? getSupabaseBrowserClient() : null;
 
   return (
     <SupabaseContext.Provider value={{ supabase, isConfigured }}>

@@ -10,13 +10,8 @@ export function getSupabaseBrowserClient() {
     return client;
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!supabaseUrl || !supabaseAnonKey) {
-    // This will be caught by the SupabaseConfigBlocker
-    return null;
-  }
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
   client = createBrowserClient(supabaseUrl, supabaseAnonKey);
 
@@ -24,9 +19,12 @@ export function getSupabaseBrowserClient() {
 }
 
 export function isSupabaseConfigured() {
-    return (
-        !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
-        !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
-        !process.env.NEXT_PUBLIC_SUPABASE_URL.includes('your-supabase-url')
-    );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return (
+    !!url &&
+    !!key &&
+    !url.includes('your-supabase-url') &&
+    !key.includes('your-supabase-anon-key')
+  );
 }

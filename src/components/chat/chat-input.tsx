@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowUp, Mic, MicOff, CircleStop } from 'lucide-react';
+import { ArrowUp, Mic, CircleStop } from 'lucide-react';
 import React, { useRef, useState, type FormEvent } from 'react';
 import {
   Tooltip,
@@ -63,11 +63,14 @@ export function ChatInput({
              setTimeout(() => {
               inputRef.current?.form?.requestSubmit();
              }, 100);
-          } catch (error) {
+          } catch (error: any) {
             console.error('Transcription failed:', error);
+            const description = error.message.includes('OpenAI API key')
+              ? 'The OpenAI API key is missing. Please add it to your .env file.'
+              : 'Could not transcribe audio. Please try again.';
             toast({
               title: 'Transcription Failed',
-              description: 'Could not transcribe audio. Please try again.',
+              description,
               variant: 'destructive',
             });
           }

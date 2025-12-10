@@ -10,18 +10,14 @@
 import { z } from 'genkit';
 import OpenAI from 'openai';
 
-// Ensure the OPENAI_API_KEY is available in the environment
-if (!process.env.OPENAI_API_KEY) {
-  // In a real app, you'd want to handle this more gracefully.
-  // For this example, we'll log a warning.
-  console.warn(
-    'OPENAI_API_KEY is not set. Voice-to-text functionality will not work.'
-  );
+// This function will only be called if the API key is available.
+// The check is performed before calling the transcription logic.
+let openai: OpenAI;
+if (process.env.OPENAI_API_KEY) {
+  openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+  });
 }
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
 
 const VoiceToTextInputSchema = z.object({
   audioDataUri: z
@@ -40,6 +36,10 @@ export type VoiceToTextOutput = z.infer<typeof VoiceToTextOutputSchema>;
 export async function voiceToText(
   input: VoiceToTextInput
 ): Promise<VoiceToTextOutput> {
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error('The OpenAI API key is not configured. Please set the OPENAI_API_KEY environment variable.');
+  }
+
   // Do not use a Genkit flow here as we are making a direct API call.
   // This avoids Genkit's instrumentation for this specific, non-generative task.
   try {
