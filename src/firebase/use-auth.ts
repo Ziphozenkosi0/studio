@@ -8,10 +8,10 @@ import {
   updateProfile,
   type User,
 } from 'firebase/auth';
-import { useFirebase } from './provider';
+import { useAuthContext } from './provider';
 
 export const useAuth = () => {
-  const { auth } = useFirebase();
+  const auth = useAuthContext();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 

@@ -3,16 +3,25 @@
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { FirebaseClientProvider, initializeFirebase } from '@/firebase';
+import { FirebaseProvider, useFirebase } from '@/firebase';
 import { FirebaseConfigBlocker } from '@/components/firebase/firebase-config-blocker';
+
+function AppContent({ children }: { children: React.ReactNode }) {
+  const { isConfigValid } = useFirebase();
+
+  return (
+    <FirebaseConfigBlocker isConfigValid={isConfigValid}>
+      {children}
+      <Toaster />
+    </FirebaseConfigBlocker>
+  );
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { isConfigValid } = initializeFirebase();
-
   return (
     <html lang="en" className="dark">
       <head>
@@ -34,12 +43,9 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased min-h-screen')}>
-        <FirebaseConfigBlocker isConfigValid={isConfigValid}>
-          <FirebaseClientProvider>
-            {children}
-            <Toaster />
-          </FirebaseClientProvider>
-        </FirebaseConfigBlocker>
+        <FirebaseProvider>
+          <AppContent>{children}</AppContent>
+        </FirebaseProvider>
       </body>
     </html>
   );
