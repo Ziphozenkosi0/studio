@@ -19,6 +19,7 @@ export const useAuth = () => {
     if (!auth) {
       // Firebase might not be initialized yet.
       // We'll rely on a later re-render once it is.
+      setLoading(false); // Set loading to false if auth is not available.
       return;
     }
     const unsubscribe = onAuthStateChanged(auth, (user) => {

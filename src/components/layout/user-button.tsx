@@ -8,13 +8,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { useAuth } from '@/firebase';
+import { useAuth as useFirebaseAuth } from '@/firebase/use-auth';
 import { LogOut, User } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '../ui/skeleton';
 
 export function UserButton() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, signOut } = useFirebaseAuth();
   const router = useRouter();
 
   const handleSignOut = async () => {

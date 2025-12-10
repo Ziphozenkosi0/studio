@@ -4,13 +4,13 @@ import { SidebarNav } from './sidebar-nav';
 import { UserButton } from './user-button';
 import { Logo } from '../shared/logo';
 import { Card, CardContent } from '../ui/card';
-import { useAuth } from '@/firebase';
+import { useAuth as useFirebaseAuth } from '@/firebase/use-auth';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Skeleton } from '../ui/skeleton';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, loading } = useFirebaseAuth();
   const router = useRouter();
 
   useEffect(() => {

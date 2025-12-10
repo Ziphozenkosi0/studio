@@ -20,12 +20,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import Link from 'next/link';
-import { useAuth } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Logo } from '@/components/shared/logo';
+import { useAuth as useFirebaseAuth } from '@/firebase/use-auth';
 
 const signupSchema = z
   .object({
@@ -44,7 +44,7 @@ const signupSchema = z
 type SignupFormValues = z.infer<typeof signupSchema>;
 
 export default function SignupPage() {
-  const { signUpWithEmail } = useAuth();
+  const { signUpWithEmail } = useFirebaseAuth();
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
