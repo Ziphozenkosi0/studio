@@ -3,17 +3,17 @@
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { FirebaseProvider, useFirebase } from '@/firebase';
-import { FirebaseConfigBlocker } from '@/components/firebase/firebase-config-blocker';
+import { SupabaseProvider, useSupabase } from '@/lib/supabase/provider';
+import { SupabaseConfigBlocker } from '@/components/supabase/supabase-config-blocker';
 
 function AppContent({ children }: { children: React.ReactNode }) {
-  const { isConfigValid } = useFirebase();
+  const { isConfigured } = useSupabase();
 
   return (
-    <FirebaseConfigBlocker isConfigValid={isConfigValid}>
+    <SupabaseConfigBlocker isConfigured={isConfigured}>
       {children}
       <Toaster />
-    </FirebaseConfigBlocker>
+    </SupabaseConfigBlocker>
   );
 }
 
@@ -43,9 +43,9 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased min-h-screen')}>
-        <FirebaseProvider>
+        <SupabaseProvider>
           <AppContent>{children}</AppContent>
-        </FirebaseProvider>
+        </SupabaseProvider>
       </body>
     </html>
   );

@@ -25,7 +25,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Logo } from '@/components/shared/logo';
-import { useAuth as useFirebaseAuth } from '@/firebase/use-auth';
+import { useAuth } from '@/lib/supabase/use-auth';
 
 const signupSchema = z
   .object({
@@ -44,7 +44,7 @@ const signupSchema = z
 type SignupFormValues = z.infer<typeof signupSchema>;
 
 export default function SignupPage() {
-  const { signUpWithEmail } = useFirebaseAuth();
+  const { signUpWithEmail } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,22 +62,22 @@ export default function SignupPage() {
   const onSubmit = async (data: SignupFormValues) => {
     setIsSubmitting(true);
     try {
-      await signUpWithEmail(data.email, data.password, data.fullName);
+      const { error } = await signUpWithEmail(data.email, data.password, {
+        full_name: data.fullName,
+      });
+
+      if (error) throw error;
+      
       toast({
         title: 'Account Created',
-        description: 'You can now log in with your new account.',
+        description: 'Please check your email to verify your account and then log in.',
       });
       router.push('/login');
     } catch (error: any) {
       console.error('Signup failed:', error);
-      let description = 'An unexpected error occurred. Please try again.';
-      if (error.code === 'auth/email-already-in-use') {
-        description =
-          'This email is already in use. Please use a different email or log in.';
-      }
       toast({
         title: 'Sign-up Failed',
-        description,
+        description: error.message || 'An unexpected error occurred. Please try again.',
         variant: 'destructive',
       });
     } finally {

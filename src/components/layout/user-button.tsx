@@ -8,13 +8,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { useAuth as useFirebaseAuth } from '@/firebase/use-auth';
+import { useAuth } from '@/lib/supabase/use-auth';
 import { LogOut, User } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '../ui/skeleton';
 
 export function UserButton() {
-  const { user, loading, signOut } = useFirebaseAuth();
+  const { user, loading, signOut } = useAuth();
   const router = useRouter();
 
   const handleSignOut = async () => {
@@ -30,6 +30,8 @@ export function UserButton() {
       </div>
     );
   }
+  
+  const displayName = user?.user_metadata?.full_name || 'User';
 
   return (
     <DropdownMenu>
@@ -37,11 +39,11 @@ export function UserButton() {
         <button className="flex w-full items-center gap-2 rounded-md p-2 text-left text-sm hover:bg-sidebar-accent">
           <Avatar className="h-7 w-7">
             <AvatarFallback>
-              {user?.displayName?.charAt(0) || <User className="h-4 w-4" />}
+              {displayName.charAt(0) || <User className="h-4 w-4" />}
             </AvatarFallback>
           </Avatar>
           <span className="truncate group-data-[collapsible=icon]:hidden">
-            {user?.displayName || 'User'}
+            {displayName}
           </span>
         </button>
       </DropdownMenuTrigger>
@@ -49,7 +51,7 @@ export function UserButton() {
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium leading-none">
-              {user?.displayName}
+              {displayName}
             </p>
             <p className="text-xs leading-none text-muted-foreground">
               {user?.email}

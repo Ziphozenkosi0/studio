@@ -25,7 +25,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Logo } from '@/components/shared/logo';
-import { useAuth as useFirebaseAuth } from '@/firebase/use-auth';
+import { useAuth } from '@/lib/supabase/use-auth';
 
 
 const loginSchema = z.object({
@@ -38,7 +38,7 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
-  const { user, signInWithEmail, loading } = useFirebaseAuth();
+  const { user, signInWithEmail, loading } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,7 +60,8 @@ export default function LoginPage() {
   const onSubmit = async (data: LoginFormValues) => {
     setIsSubmitting(true);
     try {
-      await signInWithEmail(data.email, data.password);
+      const { error } = await signInWithEmail(data.email, data.password);
+      if (error) throw error;
       toast({
         title: 'Login Successful',
         description: "Welcome back!",
@@ -68,13 +69,9 @@ export default function LoginPage() {
       router.push('/chat');
     } catch (error: any) {
       console.error('Login failed:', error);
-      let description = 'An unexpected error occurred. Please try again.';
-      if (error.code === 'auth/invalid-credential') {
-        description = 'Invalid email or password. Please try again.';
-      }
       toast({
         title: 'Login Failed',
-        description,
+        description: error.message || 'An unexpected error occurred. Please try again.',
         variant: 'destructive',
       });
     } finally {

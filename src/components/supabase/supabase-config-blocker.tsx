@@ -2,25 +2,22 @@
 
 import { AlertTriangle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { CodeBlock } from './code-block';
+import { CodeBlock } from '../firebase/code-block';
+
 
 const envFileContent = `
-NEXT_PUBLIC_FIREBASE_API_KEY="your-api-key"
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="your-project-id.firebaseapp.com"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID="your-project-id"
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="your-project-id.appspot.com"
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
-NEXT_PUBLIC_FIREBASE_APP_ID="your-app-id"
+NEXT_PUBLIC_SUPABASE_URL="your-supabase-url"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="your-supabase-anon-key"
 `.trim();
 
-export function FirebaseConfigBlocker({
-  isConfigValid,
+export function SupabaseConfigBlocker({
+  isConfigured,
   children,
 }: {
-  isConfigValid: boolean;
+  isConfigured: boolean;
   children: React.ReactNode;
 }) {
-  if (isConfigValid) {
+  if (isConfigured) {
     return <>{children}</>;
   }
 
@@ -30,12 +27,12 @@ export function FirebaseConfigBlocker({
         <CardHeader className="flex flex-row items-center gap-4">
           <AlertTriangle className="h-8 w-8 text-destructive" />
           <CardTitle className="text-2xl text-destructive">
-            Action Required: Configure Firebase
+            Action Required: Configure Supabase
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 text-base">
           <p>
-            Your application cannot connect to Firebase because the necessary
+            Your application cannot connect to Supabase because the necessary
             credentials are missing from your environment file.
           </p>
           <div>
@@ -50,18 +47,18 @@ export function FirebaseConfigBlocker({
               <li>
                 Go to your{' '}
                 <a
-                  href="https://console.firebase.google.com/"
+                  href="https://supabase.com/dashboard"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary underline hover:text-primary/80"
                 >
-                  Firebase Console
+                  Supabase Dashboard
                 </a>
                 , select your project, go to{' '}
-                <strong>Project Settings</strong> (click the gear icon), and find your Web App's configuration details.
+                <strong>Project Settings</strong> {'>'} <strong>API</strong>, and find your Project URL and anon public key.
               </li>
               <li>
-                Replace all the placeholder values (like <code className="bg-muted p-1 rounded-md text-sm">"your-api-key"</code>) with the actual values from your Firebase project.
+                Replace the placeholder values (<code className="bg-muted p-1 rounded-md text-sm">"your-supabase-url"</code> and <code className="bg-muted p-1 rounded-md text-sm">"your-supabase-anon-key"</code>) with the actual values from your Supabase project.
               </li>
               <li>
                 After updating the file, <strong>restart the development server</strong> for the changes to take effect.
