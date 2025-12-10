@@ -35,7 +35,7 @@ export default function UploadPage() {
     if (!file) {
       toast({
         title: 'No file selected',
-        description: 'Please choose a PDF, DOCX, or TXT file to upload.',
+        description: 'Please choose a PDF or TXT file to upload.',
         variant: 'destructive',
       });
       return;
@@ -89,14 +89,14 @@ export default function UploadPage() {
           <CardHeader>
             <CardTitle>Upload Document</CardTitle>
             <CardDescription>
-              Select a PDF, DOCX, or TXT file from your device.
+              Select a PDF or TXT file from your device.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div className="flex flex-col sm:flex-row gap-4">
               <Input
                 type="file"
-                accept=".pdf,.docx,.txt"
+                accept=".pdf,.txt"
                 onChange={handleFileChange}
                 className="flex-1"
                 disabled={isLoading}

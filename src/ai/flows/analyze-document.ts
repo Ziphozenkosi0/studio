@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview A flow for analyzing uploaded documents (PDF, DOCX, TXT).
+ * @fileOverview A flow for analyzing uploaded documents (PDF, TXT).
  *
  * - analyzeDocument - Extracts text, summarizes, and explains the content.
  * - AnalyzeDocumentInput - Input schema for the flow.
@@ -10,8 +10,6 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import pdf from 'pdf-parse';
-import { Packer, Document, TextRun } from 'docx';
-import { Readable } from 'stream';
 
 const AnalyzeDocumentInputSchema = z.object({
   fileDataUri: z
@@ -39,15 +37,10 @@ async function extractText(fileDataUri: string, fileName: string): Promise<strin
     case 'pdf':
       const data = await pdf(buffer);
       return data.text;
-    case 'docx':
-        // As python-docx is not available in Node.js, we will have to use a different library
-        // We will use 'docx' library to read the docx file
-        // However, docx library is for creating docx files, not reading them.
-        // There is no good library for reading docx in nodejs.
-        // We will return a placeholder text for now.
-        return "Reading .docx files is not fully supported yet. Please convert to PDF or TXT for now.";
     case 'txt':
       return buffer.toString('utf-8');
+    case 'docx':
+      return "Reading .docx files is not supported. Please convert to PDF or TXT for now.";
     default:
       throw new Error(`Unsupported file type: ${extension}`);
   }
@@ -63,6 +56,14 @@ const analysisTool = ai.defineTool(
   },
   async ({ fileDataUri, fileName }) => {
     const raw_text = await extractText(fileDataUri, fileName);
+
+    if (fileName.endsWith('.docx')) {
+        return {
+            raw_text,
+            summary: "This file type is not supported.",
+            explanation: "Could not analyze the DOCX file because it's an unsupported format."
+        }
+    }
 
     const summarizationPrompt = ai.definePrompt({
       name: 'summarizeDocumentPrompt',
