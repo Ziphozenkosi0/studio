@@ -1,22 +1,23 @@
-import type { Metadata } from 'next';
+'use client';
+
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { FirebaseClientProvider } from '@/firebase/client-provider';
-
-export const metadata: Metadata = {
-  title: 'AI StudyBuddy',
-  description: 'Your personal AI-powered learning assistant.',
-};
+import { FirebaseClientProvider, initializeFirebase } from '@/firebase';
+import { FirebaseConfigBlocker } from '@/components/firebase/firebase-config-blocker';
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { isConfigValid } = initializeFirebase();
+
   return (
     <html lang="en" className="dark">
       <head>
+        <title>AI StudyBuddy</title>
+        <meta name="description" content="Your personal AI-powered learning assistant." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -33,10 +34,12 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased min-h-screen')}>
-        <FirebaseClientProvider>
-          {children}
-          <Toaster />
-        </FirebaseClientProvider>
+        <FirebaseConfigBlocker isConfigValid={isConfigValid}>
+          <FirebaseClientProvider>
+            {children}
+            <Toaster />
+          </FirebaseClientProvider>
+        </FirebaseConfigBlocker>
       </body>
     </html>
   );

@@ -1,12 +1,18 @@
+'use client';
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, type Auth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 
-// Note: This is a simplified, client-side only Firebase setup.
-// For a more robust solution, you would typically use environment variables
-// and potentially a server-side component for initialization.
+export interface FirebaseConfig {
+  apiKey?: string;
+  authDomain?: string;
+  projectId?: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+  appId?: string;
+}
 
-const firebaseConfig = {
+const firebaseConfig: FirebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
@@ -15,27 +21,29 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+function isConfigValid(config: FirebaseConfig): boolean {
+  return !!(config.apiKey && !config.apiKey.includes('your-api-key'));
+}
+
+let firebaseApp: FirebaseApp | null = null;
+let auth: Auth | null = null;
+let firestore: Firestore | null = null;
+
 function initializeFirebase() {
-  let firebaseApp: FirebaseApp;
-  let auth: Auth;
-  let firestore: Firestore;
-
-  if (!firebaseConfig.apiKey || firebaseConfig.apiKey.includes('your-api-key')) {
-    console.error('Firebase API key is missing. Please check your .env file and ensure NEXT_PUBLIC_FIREBASE_API_KEY is set correctly.');
+  if (isConfigValid(firebaseConfig)) {
+    if (getApps().length === 0) {
+      firebaseApp = initializeApp(firebaseConfig as any);
+    } else {
+      firebaseApp = getApps()[0];
+    }
+    auth = getAuth(firebaseApp);
+    firestore = getFirestore(firebaseApp);
   }
 
-  if (getApps().length === 0) {
-    firebaseApp = initializeApp(firebaseConfig);
-  } else {
-    firebaseApp = getApps()[0];
-  }
-  
-  auth = getAuth(firebaseApp);
-  firestore = getFirestore(firebaseApp);
-  
-  return { firebaseApp, auth, firestore };
+  return { firebaseApp, auth, firestore, isConfigValid: isConfigValid(firebaseConfig) };
 }
 
 export { initializeFirebase };
 export * from './provider';
 export * from './use-auth';
+export * from './client-provider';
