@@ -10,7 +10,6 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import OpenAI from 'openai';
-import { Readable } from 'stream';
 
 // Ensure the OPENAI_API_KEY is available in the environment
 if (!process.env.OPENAI_API_KEY) {
@@ -55,20 +54,11 @@ export async function voiceToText(
     const base64Data = match[2];
     const buffer = Buffer.from(base64Data, 'base64');
     
-    // Convert buffer to a readable stream for OpenAI API
-    const stream = new Readable();
-    stream.push(buffer);
-    stream.push(null); // Signal end of stream
-
-    // Create a file-like object for the API
-    const audioFile = {
-        name: `audio.webm`, // Whisper supports various formats, webm is common from browsers
-        stream: stream,
-    };
+    const audioFile = await OpenAI.toFile(buffer, 'audio.webm');
 
     // Call the Whisper API
     const transcription = await openai.audio.transcriptions.create({
-      file: await OpenAI.toFile(audioFile.stream, audioFile.name),
+      file: audioFile,
       model: 'whisper-1',
     });
 
