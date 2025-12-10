@@ -1,17 +1,67 @@
+'use client';
 import { Avatar, AvatarFallback } from '../ui/avatar';
-import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '../ui/sidebar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
+import { useAuth } from '@/firebase';
+import { LogOut, User } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Skeleton } from '../ui/skeleton';
 
 export function UserButton() {
+  const { user, loading, signOut } = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.push('/login');
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center gap-2 p-2">
+        <Skeleton className="h-7 w-7 rounded-full" />
+        <Skeleton className="h-4 w-16" />
+      </div>
+    );
+  }
+
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <SidebarMenuButton tooltip="User Profile">
-            <Avatar className="h-7 w-7">
-                <AvatarFallback>S</AvatarFallback>
-            </Avatar>
-            <span>Student</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    </SidebarMenu>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button className="flex w-full items-center gap-2 rounded-md p-2 text-left text-sm hover:bg-sidebar-accent">
+          <Avatar className="h-7 w-7">
+            <AvatarFallback>
+              {user?.displayName?.charAt(0) || <User className="h-4 w-4" />}
+            </AvatarFallback>
+          </Avatar>
+          <span className="truncate group-data-[collapsible=icon]:hidden">
+            {user?.displayName || 'User'}
+          </span>
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="top" align="start" className="w-56">
+        <DropdownMenuLabel className="font-normal">
+          <div className="flex flex-col space-y-1">
+            <p className="text-sm font-medium leading-none">
+              {user?.displayName}
+            </p>
+            <p className="text-xs leading-none text-muted-foreground">
+              {user?.email}
+            </p>
+          </div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={handleSignOut}>
+          <LogOut className="mr-2 h-4 w-4" />
+          <span>Log out</span>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
