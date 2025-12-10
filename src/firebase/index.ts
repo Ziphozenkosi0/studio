@@ -20,6 +20,10 @@ function initializeFirebase() {
   let auth: Auth;
   let firestore: Firestore;
 
+  if (!firebaseConfig.apiKey || firebaseConfig.apiKey === 'your-api-key') {
+    console.error('Firebase API key is missing. Please check your .env file.');
+  }
+
   if (getApps().length === 0) {
     firebaseApp = initializeApp(firebaseConfig);
   } else {
