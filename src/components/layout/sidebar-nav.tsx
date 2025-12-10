@@ -1,6 +1,6 @@
 'use client';
 
-import { Book, MessageSquare, Newspaper } from 'lucide-react';
+import { Book, MessageSquare, Newspaper, Upload } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '../ui/sidebar';
@@ -9,6 +9,7 @@ const navItems = [
   { href: '/chat', icon: <MessageSquare />, label: 'AI Tutor' },
   { href: '/summarize', icon: <Newspaper />, label: 'Summarizer' },
   { href: '/flashcards', icon: <Book />, label: 'Flashcards' },
+  { href: '/upload', icon: <Upload />, label: 'Upload Document' },
 ];
 
 export function SidebarNav() {

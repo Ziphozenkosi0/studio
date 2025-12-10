@@ -31,7 +31,7 @@ export function ChatInterface() {
   const [mode, setMode] = useState<ChatMode>('tutor');
   const { toast } = useToast();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement> | {target: {value: string}}) => {
     setInput(e.target.value);
   };
 
