@@ -21,32 +21,36 @@ const firebaseConfig: FirebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-let firebaseApp: FirebaseApp | null = null;
-let auth: Auth | null = null;
-let firestore: Firestore | null = null;
-let isConfigValid = false;
+// Immediately-invoked function to initialize Firebase and export the instances.
+const { firebaseApp, auth, firestore, isConfigValid } = (() => {
+  let app: FirebaseApp | null = null;
+  let authInstance: Auth | null = null;
+  let firestoreInstance: Firestore | null = null;
+  let configIsValid = false;
 
-function initializeFirebase() {
   if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('your-api-key')) {
-    isConfigValid = true;
+    configIsValid = true;
     if (getApps().length === 0) {
-      firebaseApp = initializeApp(firebaseConfig as any);
+      app = initializeApp(firebaseConfig as any);
     } else {
-      firebaseApp = getApps()[0];
+      app = getApps()[0];
     }
-    auth = getAuth(firebaseApp);
-    firestore = getFirestore(firebaseApp);
+    authInstance = getAuth(app);
+    firestoreInstance = getFirestore(app);
   } else {
-     console.error('Firebase API key is missing or invalid. Please check your .env file and ensure NEXT_PUBLIC_FIREBASE_API_KEY is set correctly.');
+    console.error('Firebase API key is missing or invalid. Please check your .env file and ensure NEXT_PUBLIC_FIREBASE_API_KEY is set correctly.');
   }
 
+  return { 
+    firebaseApp: app, 
+    auth: authInstance, 
+    firestore: firestoreInstance, 
+    isConfigValid: configIsValid 
+  };
+})();
 
-  return { firebaseApp, auth, firestore, isConfigValid };
-}
+export { firebaseApp, auth, firestore, isConfigValid };
 
-// Call initialization after everything is defined
-initializeFirebase();
-
-export { initializeFirebase, firebaseApp, auth, firestore, isConfigValid };
+// Re-exporting providers and hooks
 export * from './provider';
 export * from './use-auth';
