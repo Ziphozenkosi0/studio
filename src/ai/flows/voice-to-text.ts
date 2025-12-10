@@ -7,7 +7,6 @@
  * - VoiceToTextOutput - The return type for the voiceToText function.
  */
 
-import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import OpenAI from 'openai';
 
@@ -45,16 +44,18 @@ export async function voiceToText(
   // This avoids Genkit's instrumentation for this specific, non-generative task.
   try {
     const { audioDataUri } = input;
-    
+
     // Extract format and base64 data from the data URI
     const match = audioDataUri.match(/^data:(audio\/\w+);base64,(.*)$/);
     if (!match) {
       throw new Error('Invalid audio data URI format');
     }
+    const mimeType = match[1];
     const base64Data = match[2];
     const buffer = Buffer.from(base64Data, 'base64');
     
-    const audioFile = await OpenAI.toFile(buffer, 'audio.webm');
+    // Convert buffer to a File-like object for the OpenAI API
+    const audioFile = new File([buffer], 'audio.webm', { type: mimeType });
 
     // Call the Whisper API
     const transcription = await openai.audio.transcriptions.create({
