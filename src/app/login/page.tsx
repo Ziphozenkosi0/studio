@@ -61,12 +61,25 @@ export default function LoginPage() {
     setIsSubmitting(true);
     try {
       const { error } = await signInWithEmail(data.email, data.password);
-      if (error) throw error;
-      toast({
-        title: 'Login Successful',
-        description: "Welcome back!",
-      });
-      router.push('/chat');
+      
+      if (error) {
+        // Handle specific auth errors
+        if (error.message.includes('Email not confirmed')) {
+          toast({
+            title: 'Email Not Confirmed',
+            description: "Please check your inbox and confirm your email address to log in.",
+            variant: 'destructive',
+          });
+        } else {
+          throw error; // Re-throw other errors to be caught by the generic handler
+        }
+      } else {
+        toast({
+          title: 'Login Successful',
+          description: "Welcome back!",
+        });
+        router.push('/chat');
+      }
     } catch (error: any) {
       console.error('Login failed:', error);
       toast({
