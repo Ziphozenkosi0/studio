@@ -1,6 +1,6 @@
 'use client';
 
-import { Book, MessageSquare, Newspaper, Upload } from 'lucide-react';
+import { Book, Home, MessageSquare, Newspaper, Upload } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '../ui/sidebar';
@@ -17,6 +17,18 @@ export function SidebarNav() {
 
   return (
     <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            asChild
+            isActive={pathname === '/'}
+            tooltip="Home"
+          >
+            <Link href="/">
+              <Home />
+              <span>Home</span>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       {navItems.map((item) => (
         <SidebarMenuItem key={item.href}>
           <SidebarMenuButton
