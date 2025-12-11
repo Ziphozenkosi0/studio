@@ -22,7 +22,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Logo } from '@/components/shared/logo';
@@ -42,6 +42,8 @@ export default function LoginPage() {
   const { user, signInWithEmail, loading } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTo = searchParams.get('redirect_to');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<LoginFormValues>({
@@ -54,9 +56,9 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (user) {
-      router.push('/chat');
+      router.push(redirectTo || '/chat');
     }
-  }, [user, router]);
+  }, [user, router, redirectTo]);
 
   const onSubmit = async (data: LoginFormValues) => {
     setIsSubmitting(true);
@@ -86,7 +88,7 @@ export default function LoginPage() {
           title: 'Login Successful',
           description: "Welcome back!",
         });
-        router.push('/chat');
+        router.push(redirectTo || '/chat');
       }
     } catch (error: any) {
       console.error('Login failed:', error);
