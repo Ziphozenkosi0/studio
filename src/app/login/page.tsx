@@ -1,3 +1,4 @@
+
 'use client';
 import { Button } from '@/components/ui/button';
 import {
@@ -70,7 +71,14 @@ export default function LoginPage() {
             description: "Please check your inbox and confirm your email address to log in.",
             variant: 'destructive',
           });
-        } else {
+        } else if (error.message.includes('Invalid login credentials')) {
+            toast({
+              title: 'Login Failed',
+              description: 'Invalid email or password. Please try again.',
+              variant: 'destructive',
+            });
+        }
+        else {
           throw error; // Re-throw other errors to be caught by the generic handler
         }
       } else {
