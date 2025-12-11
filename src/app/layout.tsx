@@ -3,19 +3,6 @@
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { SupabaseProvider, useSupabase } from '@/lib/supabase/provider';
-import { SupabaseConfigBlocker } from '@/components/supabase/supabase-config-blocker';
-
-function AppContent({ children }: { children: React.ReactNode }) {
-  const { isConfigured } = useSupabase();
-
-  return (
-    <SupabaseConfigBlocker isConfigured={isConfigured}>
-      {children}
-      <Toaster />
-    </SupabaseConfigBlocker>
-  );
-}
 
 export default function RootLayout({
   children,
@@ -43,9 +30,8 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased min-h-screen')}>
-        <SupabaseProvider>
-          <AppContent>{children}</AppContent>
-        </SupabaseProvider>
+        {children}
+        <Toaster />
       </body>
     </html>
   );
