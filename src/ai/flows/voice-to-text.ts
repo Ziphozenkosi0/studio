@@ -36,7 +36,8 @@ export type VoiceToTextOutput = z.infer<typeof VoiceToTextOutputSchema>;
 export async function voiceToText(
   input: VoiceToTextInput
 ): Promise<VoiceToTextOutput> {
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === 'your-openai-api-key') {
+    // We are throwing a specific error message that the client can check for.
     throw new Error('The OpenAI API key is not configured. Please set the OPENAI_API_KEY environment variable.');
   }
 

@@ -66,7 +66,7 @@ export function ChatInput({
           } catch (error: any) {
             console.error('Transcription failed:', error);
             const description = error.message.includes('OpenAI API key')
-              ? 'The OpenAI API key is missing. Please add it to your .env file.'
+              ? 'The OpenAI API key is missing. Please add it to your .env file to enable voice input.'
               : 'Could not transcribe audio. Please try again.';
             toast({
               title: 'Transcription Failed',
