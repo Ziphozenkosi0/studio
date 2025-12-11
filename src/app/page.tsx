@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Book, BrainCircuit, MessageSquare, Newspaper, Upload } from 'lucide-react';
+import { Book, MessageSquare, Newspaper, Upload } from 'lucide-react';
 import Link from 'next/link';
 
 const features = [
@@ -41,24 +41,14 @@ export default function Home() {
       <main className="flex-1">
         <section className="w-full py-20 md:py-32 lg:py-40 bg-card">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
-                <div className="space-y-2">
-                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                    Unlock Your Learning Potential with AI StudyBuddy
-                  </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Your personal AI-powered assistant to help you study smarter, not harder. Summarize, create flashcards, and chat with an AI tutor.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                  <Button asChild size="lg">
-                    <Link href="/chat">Get Started</Link>
-                  </Button>
-                </div>
-              </div>
-              <div className="flex items-center justify-center">
-                <BrainCircuit className="h-48 w-48 text-primary/10" strokeWidth={0.5} />
+            <div className="flex flex-col items-center text-center space-y-4">
+              <div className="space-y-2">
+                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+                  Unlock Your Learning Potential with AI StudyBuddy
+                </h1>
+                <p className="max-w-[600px] mx-auto text-muted-foreground md:text-xl">
+                  Your personal AI-powered assistant to help you study smarter, not harder. Summarize, create flashcards, and chat with an AI tutor.
+                </p>
               </div>
             </div>
           </div>
@@ -90,6 +80,17 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </section>
+        <section className="w-full py-12 md:py-24 lg:py-32 text-center">
+            <div className="container flex flex-col items-center gap-4 px-4 md:px-6">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Ready to Get Started?</h2>
+                <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                    Jump right into a conversation with your AI tutor and see how it can help you learn.
+                </p>
+                <Button asChild size="lg">
+                    <Link href="/chat">Get Started</Link>
+                </Button>
+            </div>
         </section>
       </main>
       <footer className="flex items-center justify-center py-6 w-full shrink-0 border-t">
